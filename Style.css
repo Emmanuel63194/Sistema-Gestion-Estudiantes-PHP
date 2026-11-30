@@ -1,0 +1,605 @@
+/* ============================================================
+   SISTEMA DE ESTUDIANTES — style.css
+   Adaptado a: Login, Estudiantes, Carreras, Materias
+   ============================================================ */
+
+/* ── GOOGLE FONTS ── */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+
+/* ── VARIABLES ── */
+:root {
+    --color-primary:      #2563eb;
+    --color-primary-dark: #1d4ed8;
+    --color-primary-light:#eff6ff;
+    --color-secondary:    #64748b;
+    --color-success:      #16a34a;
+    --color-success-bg:   #f0fdf4;
+    --color-danger:       #dc2626;
+    --color-danger-bg:    #fef2f2;
+    --color-warning:      #d97706;
+    --color-warning-bg:   #fffbeb;
+    --color-info:         #0891b2;
+    --color-info-bg:      #ecfeff;
+    --color-bg:           #f8fafc;
+    --color-surface:      #ffffff;
+    --color-border:       #e2e8f0;
+    --color-border-focus: #2563eb;
+    --color-text:         #0f172a;
+    --color-text-soft:    #334155;
+    --color-muted:        #64748b;
+    --font-main:  'DM Sans', system-ui, sans-serif;
+    --font-mono:  'DM Mono', 'Courier New', monospace;
+    --radius-sm:  4px;
+    --radius:     8px;
+    --radius-lg:  12px;
+    --shadow-xs:  0 1px 2px rgba(0,0,0,.05);
+    --shadow:     0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.05);
+    --shadow-md:  0 4px 12px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.04);
+    --shadow-lg:  0 10px 30px rgba(0,0,0,.10), 0 4px 8px rgba(0,0,0,.06);
+    --nav-height: 56px;
+    --transition: 150ms ease;
+}
+
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: var(--font-main);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--color-primary); text-decoration: none; transition: color var(--transition); }
+a:hover { color: var(--color-primary-dark); text-decoration: underline; }
+
+/* ── MONO / CODE ── */
+code {
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+}
+
+/* ══════════════════════════════════════════════════════════
+   NAVBAR
+   ══════════════════════════════════════════════════════════ */
+.navbar {
+    background: var(--color-primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 1.5rem;
+    height: var(--nav-height);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(37,99,235,.25);
+}
+
+.nav-brand {
+    font-weight: 700;
+    font-size: 1rem;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.nav-brand span { opacity: .85; font-weight: 400; }
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2px;
+    flex: 1;
+}
+.nav-links a {
+    color: rgba(255,255,255,.8);
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background var(--transition), color var(--transition);
+}
+.nav-links a:hover,
+.nav-links a.active {
+    background: rgba(255,255,255,.15);
+    color: #fff;
+    text-decoration: none;
+}
+
+.nav-user {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
+    margin-left: auto;
+}
+.user-name {
+    color: rgba(255,255,255,.9);
+    font-weight: 500;
+}
+.cookie-tag {
+    background: rgba(255,255,255,.15);
+    border-radius: 20px;
+    padding: 2px 10px;
+    font-size: 0.75rem;
+    border: 1px solid rgba(255,255,255,.2);
+}
+
+/* ══════════════════════════════════════════════════════════
+   LAYOUT
+   ══════════════════════════════════════════════════════════ */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1.75rem 1.25rem;
+}
+
+/* ── PAGE HEADER ── */
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+    gap: 1rem;
+}
+.page-header h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+}
+.page-header p {
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    margin-top: 2px;
+}
+
+/* ══════════════════════════════════════════════════════════
+   CARDS
+   ══════════════════════════════════════════════════════════ */
+.card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    transition: box-shadow var(--transition);
+}
+.card:hover { box-shadow: var(--shadow-md); }
+
+.card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.card h3 small {
+    font-weight: 400;
+    font-size: 0.78rem;
+    color: var(--color-muted);
+    margin-left: 4px;
+}
+
+/* ══════════════════════════════════════════════════════════
+   STATS GRID  (usado en Estudiantes dashboard)
+   ══════════════════════════════════════════════════════════ */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+.stat-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: box-shadow var(--transition), transform var(--transition);
+}
+.stat-card:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+
+.stat-icon { font-size: 2rem; line-height: 1; flex-shrink: 0; }
+.stat-info { display: flex; flex-direction: column; }
+.stat-num  {
+    font-size: 1.85rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-primary);
+    letter-spacing: -0.03em;
+}
+.stat-label {
+    font-size: 0.78rem;
+    color: var(--color-muted);
+    margin-top: 3px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+/* ══════════════════════════════════════════════════════════
+   TABLES
+   ══════════════════════════════════════════════════════════ */
+.table-wrap { overflow-x: auto; border-radius: var(--radius); }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+thead { background: #f8fafc; }
+th {
+    text-align: left;
+    padding: 10px 14px;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--color-muted);
+    border-bottom: 2px solid var(--color-border);
+    white-space: nowrap;
+}
+td {
+    padding: 11px 14px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+    color: var(--color-text-soft);
+}
+tbody tr { transition: background var(--transition); }
+tbody tr:hover { background: #f8fafc; }
+tbody tr:last-child td { border-bottom: none; }
+
+.table-count {
+    margin-top: 0.75rem;
+    font-size: 0.8rem;
+    color: var(--color-muted);
+    text-align: right;
+}
+
+/* ══════════════════════════════════════════════════════════
+   BADGES
+   ══════════════════════════════════════════════════════════ */
+.badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.73rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+}
+.badge-green  { background: #dcfce7; color: #15803d; }
+.badge-yellow { background: #fef9c3; color: #a16207; }
+.badge-red    { background: #fee2e2; color: #b91c1c; }
+.badge-blue   { background: #dbeafe; color: #1d4ed8; }
+
+/* ══════════════════════════════════════════════════════════
+   ALERTS — flash messages (success / error / info)
+   ══════════════════════════════════════════════════════════ */
+.alert {
+    padding: 11px 16px;
+    border-radius: var(--radius);
+    margin-bottom: 1.25rem;
+    font-size: 0.875rem;
+    border-left: 4px solid;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    animation: slideIn .2s ease;
+}
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.alert.success {
+    background: var(--color-success-bg);
+    border-color: #22c55e;
+    color: #15803d;
+}
+.alert.error {
+    background: var(--color-danger-bg);
+    border-color: #ef4444;
+    color: #b91c1c;
+}
+.alert.info {
+    background: var(--color-info-bg);
+    border-color: #06b6d4;
+    color: #0e7490;
+}
+
+/* ══════════════════════════════════════════════════════════
+   FORMS — usados en Estudiantes (crear/editar), Carreras, Materias
+   ══════════════════════════════════════════════════════════ */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 1.25rem;
+}
+/* Cuando hay 3 columnas como en Estudiantes */
+.form-row.cols-3 {
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 0.75rem;
+}
+.form-group label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--color-text-soft);
+    letter-spacing: .01em;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+    padding: 9px 11px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font-size: 0.875rem;
+    font-family: var(--font-main);
+    background: #fff;
+    color: var(--color-text);
+    width: 100%;
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--color-border-focus);
+    box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+}
+input::placeholder { color: #94a3b8; }
+select { cursor: pointer; }
+
+.field-error {
+    color: var(--color-danger);
+    font-size: 0.75rem;
+    min-height: 16px;
+    font-weight: 500;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 0.875rem;
+}
+.checkbox-label input { width: auto; }
+
+/* ══════════════════════════════════════════════════════════
+   BUTTONS
+   ══════════════════════════════════════════════════════════ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: var(--radius);
+    border: none;
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-family: var(--font-main);
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.4;
+    text-decoration: none !important;
+    transition: background var(--transition), box-shadow var(--transition), transform var(--transition), opacity var(--transition);
+    white-space: nowrap;
+}
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+    background: var(--color-primary);
+    color: #fff;
+    box-shadow: 0 1px 3px rgba(37,99,235,.3);
+}
+.btn-primary:hover {
+    background: var(--color-primary-dark);
+    box-shadow: 0 4px 10px rgba(37,99,235,.3);
+    color: #fff;
+}
+
+.btn-secondary {
+    background: #f1f5f9;
+    color: var(--color-text-soft);
+    border: 1px solid var(--color-border);
+}
+.btn-secondary:hover {
+    background: #e2e8f0;
+    color: var(--color-text);
+}
+
+/* btn-info: usado en Estudiantes para "Ver" (👁️) */
+.btn-info {
+    background: var(--color-info-bg);
+    color: var(--color-info);
+    border: 1px solid #a5f3fc;
+}
+.btn-info:hover { background: #cffafe; color: var(--color-info); }
+
+.btn-warning {
+    background: var(--color-warning-bg);
+    color: var(--color-warning);
+    border: 1px solid #fde68a;
+}
+.btn-warning:hover { background: #fef3c7; color: var(--color-warning); }
+
+.btn-danger {
+    background: var(--color-danger-bg);
+    color: var(--color-danger);
+    border: 1px solid #fca5a5;
+}
+.btn-danger:hover { background: #fee2e2; color: var(--color-danger); }
+
+.btn-link {
+    background: none;
+    color: var(--color-muted);
+    padding: 8px 10px;
+    box-shadow: none;
+}
+.btn-link:hover { color: var(--color-text); background: #f1f5f9; }
+
+.btn-sm  { padding: 5px 10px; font-size: 0.8rem; border-radius: var(--radius-sm); }
+.btn-block { width: 100%; }
+.btn-group { display: flex; flex-wrap: wrap; gap: 0.625rem; margin-top: 0.5rem; }
+
+/* ══════════════════════════════════════════════════════════
+   SEARCH BAR
+   ══════════════════════════════════════════════════════════ */
+.search-bar {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+.search-bar input { flex: 1; }
+
+/* ══════════════════════════════════════════════════════════
+   ACTIONS CELL — botones de tabla
+   ══════════════════════════════════════════════════════════ */
+.actions {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+/* ══════════════════════════════════════════════════════════
+   UTILITIES
+   ══════════════════════════════════════════════════════════ */
+.text-center { text-align: center; }
+.text-muted  { color: var(--color-muted); }
+.text-strong { font-weight: 600; }
+section { margin-bottom: 1.5rem; }
+
+/* Separador informativo dentro de cards */
+.card p {
+    font-size: 0.9rem;
+    color: var(--color-text-soft);
+    line-height: 1.7;
+}
+.card p + p { margin-top: 0.4rem; }
+.card p strong { color: var(--color-text); font-weight: 600; }
+
+/* ══════════════════════════════════════════════════════════
+   MATERIAS — tabla de notas dentro de Estudiantes
+   ══════════════════════════════════════════════════════════ */
+#edit-tabla-materias td,
+#tbody-materias td {
+    vertical-align: middle;
+}
+
+/* ══════════════════════════════════════════════════════════
+   LOGIN PAGE
+   ══════════════════════════════════════════════════════════ */
+body.login-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 50%, #e0e7ff 100%);
+}
+
+.login-box {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 2.5rem 2.25rem;
+    width: 100%;
+    max-width: 400px;
+    animation: fadeUp .3s ease;
+}
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.logo {
+    font-size: 3rem;
+    margin-bottom: 0.75rem;
+    display: block;
+}
+.login-header h1 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-text);
+    letter-spacing: -0.02em;
+}
+.login-header p {
+    color: var(--color-muted);
+    font-size: 0.85rem;
+    margin-top: 4px;
+}
+.login-hint {
+    text-align: center;
+    margin-top: 1.25rem;
+    color: var(--color-muted);
+    font-size: 0.82rem;
+}
+
+/* Campo de contraseña en login — espaciado correcto */
+.login-box .form-group { margin-bottom: 1rem; }
+.login-box .btn-block  { margin-top: 0.5rem; height: 42px; font-size: 0.95rem; }
+
+/* ══════════════════════════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+    .form-row,
+    .form-row.cols-3 { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 640px) {
+    .navbar {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 0.625rem 1rem;
+        gap: 0.5rem;
+    }
+    .nav-links { flex-wrap: wrap; }
+    .page-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    .container { padding: 1.25rem 0.875rem; }
+    .card { padding: 1.25rem; }
+    .stats-grid { grid-template-columns: 1fr; }
+    .login-box { padding: 2rem 1.25rem; margin: 1rem; }
+    .btn-group { flex-direction: column; }
+}
+
+@media (max-width: 400px) {
+    th, td { padding: 9px 8px; }
+}

@@ -1,0 +1,135 @@
+
+CREATE DATABASE estudiantes_db
+    CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+USE estudiantes_db;
+
+CREATE TABLE carreras (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    facultad VARCHAR(100) NOT NULL,
+    duracion_semestres INT NOT NULL
+);
+
+CREATE TABLE estudiantes (
+    cedula VARCHAR(20) PRIMARY KEY,
+    nombre VARCHAR(80) NOT NULL,
+    apellido VARCHAR(80) NOT NULL,
+    email VARCHAR(120) NOT NULL UNIQUE,
+    telefono VARCHAR(20),
+    carrera_id INT NOT NULL,
+    FOREIGN KEY (carrera_id) REFERENCES carreras(id) ON DELETE RESTRICT
+);
+
+CREATE TABLE materias (
+    codigo VARCHAR(20) PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    creditos INT NOT NULL
+);
+
+CREATE TABLE estudiante_materia (
+    estudiante_cedula VARCHAR(20) NOT NULL,
+    materia_codigo VARCHAR(20) NOT NULL,
+    nota DECIMAL(2,1) NULL,
+    periodo VARCHAR(10) NOT NULL DEFAULT '2026-1',
+    PRIMARY KEY (estudiante_cedula, materia_codigo, periodo),
+    FOREIGN KEY (estudiante_cedula) REFERENCES estudiantes(cedula) ON DELETE CASCADE,
+    FOREIGN KEY (materia_codigo) REFERENCES materias(codigo) ON DELETE CASCADE
+);
+
+CREATE TABLE usuarios (
+    correo VARCHAR(120) PRIMARY KEY NOT NULL,
+    contrasena VARCHAR(255) NOT NULL,
+    nombre_usuario VARCHAR(100) NOT NULL
+);
+
+INSERT INTO carreras (nombre, facultad, duracion_semestres) VALUES
+('Artes Plásticas', 'Facultad de Artes', 10),
+('Diseño Gráfico', 'Facultad de Artes', 10),
+('Licenciatura en Música', 'Facultad de Artes', 10),
+('Ingeniería Agroindustrial', 'Facultad de Ciencias Agrarias', 10),
+('Ingeniería Agropecuaria', 'Facultad de Ciencias Agrarias', 10),
+('Medicina', 'Facultad de Ciencias de la Salud', 12),
+('Enfermería', 'Facultad de Ciencias de la Salud', 8),
+('Administración de Empresas', 'Facultad de Ciencias Contables', 8),
+('Contaduría Pública', 'Facultad de Ciencias Contables', 8),
+('Economía', 'Facultad de Ciencias Contables', 8),
+('Antropología', 'Facultad de Ciencias Humanas', 8),
+('Comunicación Social', 'Facultad de Ciencias Humanas', 8),
+('Filosofía', 'Facultad de Ciencias Humanas', 8),
+('Licenciatura en Matemáticas', 'Facultad de Educación', 8),
+('Licenciatura en Lengua Castellana', 'Facultad de Educación', 8),
+('Derecho', 'Facultad de Derecho', 10),
+('Ingeniería Civil', 'Facultad de Ingeniería Civil', 10),
+('Ingeniería Ambiental', 'Facultad de Ingeniería Civil', 10),
+('Ingeniería Electrónica', 'Facultad de Ingeniería Electrónica', 10),
+('Ingeniería de Sistemas', 'Facultad de Ingeniería Electrónica', 10);
+
+INSERT INTO estudiantes (cedula, nombre, apellido, email, telefono, carrera_id) VALUES
+('1058601349', 'Andrés', 'García', 'agarcia@unicauca.edu.co', '3101234567', 1),
+('1058601350', 'María', 'López', 'mlopez@unicauca.edu.co', '3112345678', 2),
+('1059601351', 'Carlos', 'Martínez', 'cmartinez@unicauca.edu.co', '3123456789', 3),
+('1059601352', 'Laura', 'Rodríguez', 'lrodriguez@unicauca.edu.co', '3134567890', 4),
+('1060601353', 'Juan', 'Pérez', 'jperez@unicauca.edu.co', '3145678901', 5),
+('1060601354', 'Valentina', 'Sánchez', 'vsanchez@unicauca.edu.co', '3156789012', 6),
+('1061601355', 'Diego', 'Ramírez', 'dramirez@unicauca.edu.co', '3167890123', 7),
+('1061601356', 'Camila', 'Torres', 'ctorres@unicauca.edu.co', '3178901234', 8),
+('1062601357', 'Sebastián', 'Flores', 'sflores@unicauca.edu.co', '3189012345', 9),
+('1062601358', 'Daniela', 'Vargas', 'dvargas@unicauca.edu.co', '3190123456', 10),
+('1063601359', 'Felipe', 'Castro', 'fcastro@unicauca.edu.co', '3201234567', 11),
+('1063601360', 'Isabella', 'Morales', 'imorales@unicauca.edu.co', '3212345678', 12),
+('1064601361', 'Santiago', 'Ortiz', 'sortiz@unicauca.edu.co', '3223456789', 13),
+('1064601362', 'Natalia', 'Jiménez', 'njimenez@unicauca.edu.co', '3234567890', 14),
+('1065601363', 'Mateo', 'Ruiz', 'mruiz@unicauca.edu.co', '3245678901', 15),
+('1065601364', 'Gabriela', 'Herrera', 'gherrera@unicauca.edu.co', '3256789012', 16),
+('1066601365', 'Nicolás', 'Medina', 'nmedina@unicauca.edu.co', '3267890123', 17),
+('1066601366', 'Sofía', 'Guerrero', 'sguerrero@unicauca.edu.co', '3278901234', 18),
+('1067601367', 'Alejandro', 'Díaz', 'adiaz@unicauca.edu.co', '3289012345', 19),
+('1068601368', 'Mariana', 'Reyes', 'mreyes@unicauca.edu.co', '3290123456', 20);
+
+INSERT INTO materias (codigo, nombre, creditos) VALUES
+('MAT101', 'Cálculo Diferencial', 3),
+('MAT102', 'Cálculo Integral', 3),
+('MAT103', 'Álgebra Lineal', 3),
+('FIS101', 'Física Mecánica', 3),
+('FIS102', 'Física Eléctrica', 3),
+('QUI101', 'Química General', 3),
+('BIO101', 'Biología General', 3),
+('INF101', 'Fundamentos de Programación', 3),
+('INF102', 'Bases de Datos', 3),
+('INF103', 'Estructuras de Datos', 3),
+('ECO101', 'Microeconomía', 3),
+('ECO102', 'Macroeconomía', 3),
+('DER101', 'Introducción al Derecho', 3),
+('HUM101', 'Ética y Valores', 2),
+('HUM102', 'Constitución Política', 2),
+('EST101', 'Estadística Descriptiva', 3),
+('EST102', 'Probabilidad y Estadística', 3),
+('ING101', 'Inglés I', 2),
+('ING102', 'Inglés II', 2),
+('ADM101', 'Fundamentos de Administración', 3);
+
+INSERT INTO estudiante_materia (estudiante_cedula, materia_codigo, periodo) VALUES
+('1058601349', 'MAT101', '2026-1'),
+('1058601349', 'FIS101', '2026-1'),
+('1058601349', 'INF101', '2026-1'),
+('1058601350', 'MAT101', '2026-1'),
+('1058601350', 'MAT102', '2026-1'),
+('1059601351', 'INF101', '2026-1'),
+('1059601351', 'INF102', '2026-1'),
+('1059601352', 'QUI101', '2026-1'),
+('1059601352', 'BIO101', '2026-1'),
+('1060601353', 'ECO101', '2026-1'),
+('1060601353', 'ADM101', '2026-1'),
+('1060601354', 'DER101', '2026-1'),
+('1060601354', 'HUM101', '2026-1'),
+('1061601355', 'MAT103', '2026-1'),
+('1061601355', 'EST101', '2026-1'),
+('1061601356', 'ING101', '2026-1'),
+('1061601356', 'ING102', '2026-1'),
+('1062601357', 'FIS102', '2026-1'),
+('1062601357', 'MAT102', '2026-1'),
+('1063601359', 'EST102', '2026-1');
+
+INSERT INTO usuarios (correo, contrasena, nombre_usuario)
+VALUES ('admin@unicauca.edu.co', 'admin123', 'Emmanuel');
